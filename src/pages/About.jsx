@@ -1,0 +1,178 @@
+import { motion } from 'framer-motion'
+import PageTransition from '../components/PageTransition'
+import SectionHeading from '../components/SectionHeading'
+
+const skillCategories = [
+  {
+    title: 'Languages',
+    skills: ['C++', 'Python', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'SQL', 'Rust', 'Git', 'Linux'],
+  },
+  {
+    title: 'Frameworks & Tools',
+    skills: ['React', 'React Native', 'Node.js', 'FastAPI', 'Leaflet', 'Clerk', 'Mediapipe', 'OpenAI Whisper', 'Selenium', 'GoogleMaps API', 'SQLite', 'VSCode', 'Overleaf'],
+  },
+  {
+    title: 'DevOps & Data Science',
+    skills: ['RESTful APIs', 'Agile', 'DigitalOcean', 'Docker', 'AWS', 'BeautifulSoup', 'Pandas'],
+  },
+]
+
+const education = [
+  {
+    school: 'Texas A&M University',
+    degree: 'Bachelor of Science — Computer Science',
+    period: 'Jul 2025 — May 2028',
+    detail: 'CS & Engineering Honors',
+  },
+]
+
+const awards = [
+  'Brown Foundation Scholar ($240,000+ Full Ride)',
+  'National Merit Scholar',
+  'Presidents Endowed Scholar',
+  'Delbert Whittaker Scholar',
+  'Scott A. Woodward Memorial Scholar',
+  'CS & Engineering Honors',
+]
+
+const fadeUp = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-50px' },
+  transition: { duration: 0.5 },
+}
+
+export default function About() {
+  return (
+    <PageTransition>
+      <section className="section-padding pt-28">
+        <div className="page-container">
+          <SectionHeading
+            title="About Me"
+            subtitle="A little bit about who I am and what I do."
+          />
+
+          <div className="grid md:grid-cols-2 gap-12 items-stretch mb-20">
+            {/* Bio */}
+            <motion.div {...fadeUp} className="flex flex-col justify-center">
+              <p
+                className="text-base leading-relaxed mb-4"
+                style={{ color: 'var(--color-text-muted)' }}
+              >
+                Hi there! I'm Matthew and I'm currently studying Computer Science
+                and Mathematics at Texas A&M University. My interests lie in all
+                things software, but recently I've been especially interested in the
+                intersection of artificial intelligence with hardware, such as
+                robotics and physical systems.
+              </p>
+              <p
+                className="text-base leading-relaxed"
+                style={{ color: 'var(--color-text-muted)' }}
+              >
+                I'm always open to connecting and hearing about new opportunities —
+                whether it's research collaboration, open-source contributions, or
+                building something impactful together.
+              </p>
+            </motion.div>
+
+            {/* Education */}
+            <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.15 }} className="flex flex-col">
+              <h3
+                className="font-display text-2xl font-semibold mb-5"
+                style={{ color: 'var(--color-text)' }}
+              >
+                Education
+              </h3>
+              <div className="space-y-4 flex-grow flex flex-col justify-center">
+                {education.map((edu) => (
+                  <div key={edu.school} className="glass-card p-6">
+                    <h4 className="font-display text-lg font-semibold">
+                      {edu.school}
+                    </h4>
+                    <p className="accent-text font-mono text-base">{edu.degree}</p>
+                    <p
+                      className="font-mono text-sm mt-1"
+                      style={{ color: 'var(--color-text-muted)' }}
+                    >
+                      {edu.period}
+                    </p>
+                    {edu.detail && (
+                      <p
+                        className="text-sm mt-1"
+                        style={{ color: 'var(--color-text-muted)' }}
+                      >
+                        {edu.detail}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Skills by Category */}
+          <motion.div {...fadeUp} className="mb-20">
+            <h3
+              className="font-display text-xl font-bold mb-6"
+              style={{ color: 'var(--color-text)' }}
+            >
+              Technical Skills
+            </h3>
+            <div className="space-y-6">
+              {skillCategories.map((cat) => (
+                <div key={cat.title}>
+                  <p
+                    className="font-mono text-sm uppercase tracking-widest mb-3"
+                    style={{ color: 'var(--color-accent)' }}
+                  >
+                    {cat.title}
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    {cat.skills.map((skill, i) => (
+                      <motion.span
+                        key={skill}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.3, delay: i * 0.04 }}
+                        className="glass-card px-5 py-2.5 text-base font-mono"
+                        style={{ color: 'var(--color-text-muted)' }}
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Awards */}
+          <motion.div {...fadeUp} className="mb-20">
+            <h3
+              className="font-display text-lg font-semibold mb-5"
+              style={{ color: 'var(--color-text)' }}
+            >
+              Honors & Awards
+            </h3>
+            <div className="flex flex-wrap gap-3">
+              {awards.map((award, i) => (
+                <motion.span
+                  key={award}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: i * 0.05 }}
+                  className="glass-card px-4 py-2 text-sm font-mono"
+                  style={{ color: 'var(--color-accent)' }}
+                >
+                  {award}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </PageTransition>
+  )
+}
