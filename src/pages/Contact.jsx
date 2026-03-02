@@ -34,7 +34,7 @@ export default function Contact() {
             subtitle="Have a question or want to work together? Reach out."
           />
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12">
             {/* Contact Links */}
             <div className="space-y-5">
               {contactLinks.map((link, i) => (
@@ -48,7 +48,7 @@ export default function Contact() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
                   whileHover={{ x: 6 }}
-                  className="glass-card p-5 flex items-center gap-4 no-underline group"
+                  className="glass-card p-4 md:p-5 flex items-center gap-3 md:gap-4 no-underline group"
                 >
                   <div
                     className="p-3 rounded-lg"
@@ -99,7 +99,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="glass-card p-6 md:p-8"
+              className="glass-card p-5 md:p-6 lg:p-8"
             >
               <h3 className="font-display text-xl font-semibold mb-6">
                 Send a Message

@@ -51,7 +51,7 @@ export default function Home() {
 
             <motion.h1
               variants={fadeUp}
-              className="font-display text-6xl md:text-8xl font-extrabold leading-tight mb-6"
+              className="font-display text-4xl md:text-6xl lg:text-8xl font-extrabold leading-tight mb-4 md:mb-6"
             >
               Matthew
               <br />
@@ -60,23 +60,23 @@ export default function Home() {
 
             <motion.p
               variants={fadeUp}
-              className="text-xl md:text-2xl leading-relaxed mb-8 max-w-xl"
+              className="text-lg md:text-xl lg:text-2xl leading-relaxed mb-6 md:mb-8 max-w-xl"
               style={{ color: 'var(--color-text-muted)' }}
             >
               CS Honors @ Texas A&M · Incoming AI Intern @ IHG · Brown Foundation Scholar
             </motion.p>
 
             {/* CTA Buttons */}
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mb-10">
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 md:gap-4 mb-8 md:mb-10">
               <Link
                 to="/experience"
-                className="btn btn-primary px-7 py-3 rounded-lg font-body font-medium text-base no-underline d-inline-flex align-items-center gap-2"
+                className="btn btn-primary px-5 md:px-7 py-2.5 md:py-3 rounded-lg font-body font-medium text-sm md:text-base no-underline d-inline-flex align-items-center gap-2"
               >
                 View My Work <FiArrowRight />
               </Link>
               <Link
                 to="/contact"
-                className="btn btn-outline-light px-7 py-3 rounded-lg font-body font-medium text-base no-underline"
+                className="btn btn-outline-light px-5 md:px-7 py-2.5 md:py-3 rounded-lg font-body font-medium text-sm md:text-base no-underline"
               >
                 Get In Touch
               </Link>

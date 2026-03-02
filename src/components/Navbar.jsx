@@ -42,10 +42,9 @@ export default function Navbar() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `accent-underline font-body text-sm tracking-wide no-underline transition-colors duration-200 ${
-                  isActive
-                    ? 'accent-text'
-                    : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
+                `accent-underline font-body text-sm tracking-wide no-underline transition-colors duration-200 ${isActive
+                  ? 'accent-text'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
                 }`
               }
             >
@@ -76,15 +75,14 @@ export default function Navbar() {
             borderColor: 'var(--color-border)',
           }}
         >
-          <div className="flex flex-col py-4 px-6 gap-4">
+          <div className="flex flex-col py-4 px-6 gap-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `font-body text-sm no-underline ${
-                    isActive ? 'accent-text' : 'text-[var(--color-text-muted)]'
+                  `font-body text-base py-2 no-underline ${isActive ? 'accent-text' : 'text-[var(--color-text-muted)]'
                   }`
                 }
               >

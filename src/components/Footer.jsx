@@ -17,7 +17,7 @@ export default function Footer() {
     >
       <div className="page-container flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
-          © {new Date().getFullYear()} Matthew Sterniuk.
+          © {new Date().getFullYear()} Matthew Sterniuk
         </p>
 
         <div className="flex items-center gap-5">

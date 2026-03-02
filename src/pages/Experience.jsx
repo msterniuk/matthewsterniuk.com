@@ -87,7 +87,7 @@ export default function Experience() {
             subtitle="Where I've worked and what I've done."
           />
 
-          <div className="space-y-6 mb-20">
+          <div className="space-y-4 md:space-y-6 mb-12 md:mb-20">
             {experiences.map((exp, i) => (
               <motion.div
                 key={i}
@@ -95,9 +95,9 @@ export default function Experience() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="glass-card p-6 md:p-8"
+                className="glass-card p-4 md:p-6 lg:p-8"
               >
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2 md:mb-3">
                   <div>
                     <h3 className="font-display text-xl font-semibold">
                       {exp.role}
@@ -135,7 +135,7 @@ export default function Experience() {
             subtitle="Some things I've built."
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {projects.map((project, i) => (
               <motion.div
                 key={i}
@@ -144,7 +144,7 @@ export default function Experience() {
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 whileHover={{ y: -4 }}
-                className="glass-card p-6 flex flex-col justify-between"
+                className="glass-card p-4 md:p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">

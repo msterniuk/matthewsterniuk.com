@@ -52,7 +52,7 @@ export default function About() {
             subtitle="A little bit about who I am and what I do."
           />
 
-          <div className="grid md:grid-cols-2 gap-12 items-stretch mb-20">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch mb-12 md:mb-20">
             {/* Bio */}
             <motion.div {...fadeUp} className="flex flex-col justify-center">
               <p
@@ -85,7 +85,7 @@ export default function About() {
               </h3>
               <div className="space-y-4 flex-grow flex flex-col justify-center">
                 {education.map((edu) => (
-                  <div key={edu.school} className="glass-card p-6">
+                  <div key={edu.school} className="glass-card p-4 md:p-6">
                     <h4 className="font-display text-lg font-semibold">
                       {edu.school}
                     </h4>
@@ -111,7 +111,7 @@ export default function About() {
           </div>
 
           {/* Skills by Category */}
-          <motion.div {...fadeUp} className="mb-20">
+          <motion.div {...fadeUp} className="mb-12 md:mb-20">
             <h3
               className="font-display text-xl font-bold mb-6"
               style={{ color: 'var(--color-text)' }}
@@ -127,7 +127,7 @@ export default function About() {
                   >
                     {cat.title}
                   </p>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-wrap gap-2 md:gap-3">
                     {cat.skills.map((skill, i) => (
                       <motion.span
                         key={skill}
@@ -135,7 +135,7 @@ export default function About() {
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.3, delay: i * 0.04 }}
-                        className="glass-card px-5 py-2.5 text-base font-mono"
+                        className="glass-card px-3 py-1.5 md:px-5 md:py-2.5 text-sm md:text-base font-mono"
                         style={{ color: 'var(--color-text-muted)' }}
                       >
                         {skill}
@@ -148,14 +148,14 @@ export default function About() {
           </motion.div>
 
           {/* Awards */}
-          <motion.div {...fadeUp} className="mb-20">
+          <motion.div {...fadeUp} className="mb-12 md:mb-20">
             <h3
               className="font-display text-lg font-semibold mb-5"
               style={{ color: 'var(--color-text)' }}
             >
               Honors & Awards
             </h3>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2 md:gap-3">
               {awards.map((award, i) => (
                 <motion.span
                   key={award}
@@ -163,7 +163,7 @@ export default function About() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: i * 0.05 }}
-                  className="glass-card px-4 py-2 text-sm font-mono"
+                  className="glass-card px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-mono"
                   style={{ color: 'var(--color-accent)' }}
                 >
                   {award}
