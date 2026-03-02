@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion'
-import { FiDownload, FiMail, FiGithub, FiLinkedin, FiSend } from 'react-icons/fi'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FiDownload, FiMail, FiGithub, FiLinkedin, FiSend, FiCheck, FiAlertCircle } from 'react-icons/fi'
 import PageTransition from '../components/PageTransition'
 import SectionHeading from '../components/SectionHeading'
 
@@ -25,6 +26,46 @@ const contactLinks = [
 ]
 
 export default function Contact() {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [errorMsg, setErrorMsg] = useState('')
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  }
+
+  const handleSubmit = async () => {
+    if (!formData.name || !formData.email || !formData.message) {
+      setStatus('error')
+      setErrorMsg('Please fill out all fields.')
+      return
+    }
+
+    setStatus('sending')
+    setErrorMsg('')
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+
+      if (res.ok) {
+        setStatus('success')
+        setFormData({ name: '', email: '', message: '' })
+        setTimeout(() => setStatus('idle'), 5000)
+      } else {
+        const data = await res.json()
+        setStatus('error')
+        setErrorMsg(data.error || 'Something went wrong. Please try again.')
+      }
+    } catch {
+      setStatus('error')
+      setErrorMsg('Network error. Please try again.')
+    }
+  }
+
   return (
     <PageTransition>
       <section className="section-padding pt-28">
@@ -93,7 +134,7 @@ export default function Contact() {
               </motion.div>
             </div>
 
-            {/* Contact Form (basic — no backend) */}
+            {/* Contact Form */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -115,12 +156,17 @@ export default function Contact() {
                   </label>
                   <input
                     type="text"
+                    name="name"
                     placeholder="Your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    disabled={status === 'sending'}
                     className="w-full px-4 py-3 rounded-lg text-sm font-body outline-none transition-colors"
                     style={{
                       background: 'var(--color-bg)',
                       border: '1px solid var(--color-border)',
                       color: 'var(--color-text)',
+                      opacity: status === 'sending' ? 0.6 : 1,
                     }}
                     onFocus={(e) => (e.target.style.borderColor = 'var(--color-accent)')}
                     onBlur={(e) => (e.target.style.borderColor = 'var(--color-border)')}
@@ -135,12 +181,17 @@ export default function Contact() {
                   </label>
                   <input
                     type="email"
+                    name="email"
                     placeholder="your@email.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    disabled={status === 'sending'}
                     className="w-full px-4 py-3 rounded-lg text-sm font-body outline-none transition-colors"
                     style={{
                       background: 'var(--color-bg)',
                       border: '1px solid var(--color-border)',
                       color: 'var(--color-text)',
+                      opacity: status === 'sending' ? 0.6 : 1,
                     }}
                     onFocus={(e) => (e.target.style.borderColor = 'var(--color-accent)')}
                     onBlur={(e) => (e.target.style.borderColor = 'var(--color-border)')}
@@ -155,24 +206,67 @@ export default function Contact() {
                   </label>
                   <textarea
                     rows={4}
+                    name="message"
                     placeholder="What's on your mind?"
+                    value={formData.message}
+                    onChange={handleChange}
+                    disabled={status === 'sending'}
                     className="w-full px-4 py-3 rounded-lg text-sm font-body outline-none resize-none transition-colors"
                     style={{
                       background: 'var(--color-bg)',
                       border: '1px solid var(--color-border)',
                       color: 'var(--color-text)',
+                      opacity: status === 'sending' ? 0.6 : 1,
                     }}
                     onFocus={(e) => (e.target.style.borderColor = 'var(--color-accent)')}
                     onBlur={(e) => (e.target.style.borderColor = 'var(--color-border)')}
                   />
                 </div>
+
+                {/* Status Messages */}
+                <AnimatePresence>
+                  {status === 'success' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center gap-2 text-sm font-mono px-4 py-3 rounded-lg"
+                      style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e' }}
+                    >
+                      <FiCheck size={16} /> Message sent successfully!
+                    </motion.div>
+                  )}
+                  {status === 'error' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center gap-2 text-sm font-mono px-4 py-3 rounded-lg"
+                      style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444' }}
+                    >
+                      <FiAlertCircle size={16} /> {errorMsg}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
                 <button
                   type="button"
+                  disabled={status === 'sending'}
                   className="btn btn-primary px-6 py-3 rounded-lg font-body font-medium text-sm d-flex align-items-center gap-2 mt-2"
-                  onClick={() => alert('Connect this to a backend service like Formspree, EmailJS, or a serverless function!')}
+                  style={{ opacity: status === 'sending' ? 0.7 : 1 }}
+                  onClick={handleSubmit}
                 >
-                  <FiSend size={14} />
-                  Send Message
+                  {status === 'sending' ? (
+                    <>
+                      <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <FiSend size={14} />
+                      Send Message
+                    </>
+                  )}
                 </button>
               </div>
             </motion.div>
@@ -182,3 +276,4 @@ export default function Contact() {
     </PageTransition>
   )
 }
+
