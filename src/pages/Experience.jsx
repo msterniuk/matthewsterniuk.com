@@ -5,44 +5,45 @@ import SectionHeading from '../components/SectionHeading'
 
 const experiences = [
   {
-    role: 'Incoming AI Intern',
-    company: 'InterContinental Hotels Group',
+    role: 'Data Engineering AI Intern',
+    company: 'IHG Hotels & Resorts',
     location: 'Atlanta, Georgia',
     period: 'Jun 2026 — Aug 2026',
-    description:
-      'Incoming summer AI internship at IHG, one of the world\'s leading hospitality companies.',
+    description: [
+      'Built NL agent for developers to query metadata for 186M+ BQ records, cutting SQL formulation time 80%+.',
+      'Engineered eval suite gating agent deployments in CI/CD, replacing prompt-based QA to catch regressions.',
+      'Shipped self-serve stay-data agent for 75+ users, eliminating ~20 weekly SQL requests and day-long turnarounds.',
+    ],
   },
   {
     role: 'Software Lead',
     company: 'Texas A&M Robotics Team & Leadership Experience',
     location: 'College Station, Texas',
     period: 'Aug 2025 — Present',
-    description:
-      'Selected to competitive first-choice project team (4% acceptance rate) building swarm robotic systems for collaboration within decentralized mesh networks. Leading a team of 15 in architecting software for a distributed system of robots to perceive, comprehend, and navigate their environment using advanced computer vision and path-finding techniques.',
+    description: [
+      'Led team of 15 building self-healing distributed mesh networks sustaining swarm connectivity up to 50 nodes.',
+      'Built ROS2/Gazebo simulation pipeline across 3 sub-teams, cutting physical testing time by 91%.',
+    ],
   },
   {
     role: 'Cybersecurity Researcher',
-    company: 'AI for Government, Grid, Infrastructure & Engineering Security (AGGIES Lab)',
+    company: 'AI for Government, Grid, Infrastructure & Engineering Security',
     location: 'College Station, Texas',
     period: 'Jul 2025 — Present',
-    description:
-      'Pursuing research under Dr. Shreyas Kumar at the intersection of AI, cybersecurity, and physical systems. Advancing a Systematization of Knowledge paper slated for publication in IEEE Euro S&P (Lisbon 2026) on cybersecurity threats to critical infrastructure such as water treatment facilities. Accepted to the Global Cyber Research Institute Summit for a research poster on novel detection methods for MITM and spoofing attacks.',
+    description: [
+      'Authored Systematization of Knowledge paper under ACSAC 2026 final review analyzing 156 papers across attack taxonomies, data modalities, and evaluation methodologies for critical infrastructure security.',
+      'Presented poster on infrastructure spoofing detection methods to 200+ researchers at GCRI Summit 2025.',
+    ],
   },
   {
     role: 'Co-Founder & Technical Lead',
-    company: '404 Group Not Found — Non-Profit Organization',
+    company: '404 Group Not Found',
     location: 'Chicago, Illinois',
     period: 'Aug 2023 — Jun 2025',
-    description:
-      'Improved educational outcomes for hundreds of disadvantaged and special education students by leading a team of 3 in developing custom scheduling software to replace legacy systems and workflows. Slated to reach over 1,000 users by Fall 2025. Acted as a liaison between a small technical team and senior administration.',
-  },
-  {
-    role: 'National Scholar Ambassador',
-    company: 'Texas A&M National Scholars Ambassadors',
-    location: 'College Station, Texas',
-    period: 'Aug 2025 — Present',
-    description:
-      'Selected after a competitive 3-stage application process. Work closely with the Office of Undergraduate Recruitment and fellow ambassadors to host recruitment panels, lunches, and outreach events with the goal of increasing the number of National Scholars committed to Texas A&M.',
+    description: [
+      'Cut admin workload 70%+ by automating manual Google Sheets / Forms workflow with scheduling software.',
+      'Led a team of 3 building a school-wide scheduling platform with performant Rust concurrency handling traffic spikes at release-time, serving 100+ staff and coordinating tutoring / intervention sessions for 1050+ students.',
+    ],
   },
 ]
 
@@ -54,7 +55,7 @@ const projects = [
       'Award-winning full-stack application built for 81,000+ students to discover study spots, dining hall lines, and local events. Features an integrated AI chatbot, interactive maps displaying foot traffic on campus, and predictive analytics for events. Led the architecture for a team of 4.',
     tags: ['React', 'Node.js', 'GoogleMaps API', 'AI'],
     github: null,
-    live: null,
+    live: 'https://devpost.com/software/currentlyuntitled',
   },
   {
     title: 'LeetCoach',
@@ -73,6 +74,15 @@ const projects = [
     tags: ['Full-Stack', 'Leadership', 'Non-Profit'],
     github: null,
     live: null,
+  },
+  {
+    title: 'door2destination',
+    badge: null,
+    description:
+      'A cross-platform mobile travel application built in 24 hours. Features automatic baggage scanning, integrated Uber rideshares, hotel bundling, voice commands, and disruption-proof airport built-in navigation to provide users with a seamless end-to-end travel experience.',
+    tags: ['React Native', 'FastAPI', 'Clerk', 'Mobile'],
+    github: null,
+    live: 'https://devpost.com/software/door2destination',
   },
 ]
 
@@ -97,7 +107,7 @@ export default function Experience() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="glass-card p-4 md:p-6 lg:p-8"
               >
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2 md:mb-3">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 md:mb-5">
                   <div>
                     <h3 className="font-display text-xl font-semibold">
                       {exp.role}
@@ -119,12 +129,18 @@ export default function Experience() {
                     {exp.period}
                   </span>
                 </div>
-                <p
-                  className="text-sm leading-relaxed"
-                  style={{ color: 'var(--color-text-muted)' }}
-                >
-                  {exp.description}
-                </p>
+
+                <ul className="list-disc pl-5 space-y-2">
+                  {exp.description.map((bullet, idx) => (
+                    <li
+                      key={idx}
+                      className="text-sm leading-relaxed"
+                      style={{ color: 'var(--color-text-muted)' }}
+                    >
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
           </div>

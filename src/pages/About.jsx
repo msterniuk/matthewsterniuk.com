@@ -4,16 +4,20 @@ import SectionHeading from '../components/SectionHeading'
 
 const skillCategories = [
   {
-    title: 'Languages',
-    skills: ['C++', 'Python', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'SQL', 'Rust', 'Git', 'Linux'],
+    title: 'Programming Languages',
+    skills: ['Python', 'C++', 'Java', 'TypeScript', 'JavaScript', 'Rust', 'SQL', 'C', 'HTML5', 'CSS3'],
   },
   {
-    title: 'Frameworks & Tools',
-    skills: ['React', 'React Native', 'Node.js', 'FastAPI', 'Leaflet', 'Clerk', 'Mediapipe', 'OpenAI Whisper', 'Selenium', 'GoogleMaps API', 'SQLite', 'VSCode', 'Overleaf'],
+    title: 'AI / ML',
+    skills: ['Google ADK', 'RAG', 'LLM APIs', 'Vector Search', 'Embeddings', 'Prompt Engineering'],
   },
   {
-    title: 'DevOps & Data Science',
-    skills: ['RESTful APIs', 'Agile', 'DigitalOcean', 'Docker', 'AWS', 'BeautifulSoup', 'Pandas'],
+    title: 'Frameworks & Libraries',
+    skills: ['React', 'React Native', 'Node.js', 'FastAPI', 'Express', 'Django', 'Pandas', 'NumPy', 'scikit-learn', 'Selenium', 'SQLite'],
+  },
+  {
+    title: 'DevOps & Systems',
+    skills: ['Git', 'Docker', 'Kubernetes', 'AWS', 'GCP', 'BigQuery', 'PostgreSQL', 'Linux', 'Nginx', 'MCP Servers', 'REST APIs', 'Agile', 'Jira'],
   },
 ]
 
@@ -49,7 +53,6 @@ export default function About() {
         <div className="page-container">
           <SectionHeading
             title="About Me"
-            subtitle="A little bit about who I am and what I do."
           />
 
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch mb-12 md:mb-20">
@@ -69,9 +72,9 @@ export default function About() {
                 className="text-base leading-relaxed"
                 style={{ color: 'var(--color-text-muted)' }}
               >
-                I'm always open to connecting and hearing about new opportunities —
+                I'm always open to connecting and exploring new opportunities —
                 whether it's research collaboration, open-source contributions, or
-                building something impactful together.
+                just chatting about tech. Feel free to shoot me a message at <a href="mailto:matthew.sterniuk@gmail.com" className="accent-text hover:underline transition-colors">matthew.sterniuk@gmail.com</a>.
               </p>
             </motion.div>
 

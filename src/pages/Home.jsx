@@ -63,7 +63,7 @@ export default function Home() {
               className="text-lg md:text-xl lg:text-2xl leading-relaxed mb-6 md:mb-8 max-w-xl"
               style={{ color: 'var(--color-text-muted)' }}
             >
-              CS Honors @ Texas A&M · Incoming AI Intern @ IHG · Brown Foundation Scholar
+              CS Honors @ Texas A&M · Prev AI Intern @ IHG Hotels & Resorts · Brown Foundation Scholar
             </motion.p>
 
             {/* CTA Buttons */}

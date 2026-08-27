@@ -72,7 +72,6 @@ export default function Contact() {
         <div className="page-container">
           <SectionHeading
             title="Get In Touch"
-            subtitle="Have a question or want to work together? Reach out."
           />
 
           <div className="grid md:grid-cols-2 gap-8 md:gap-12">
@@ -207,7 +206,7 @@ export default function Contact() {
                   <textarea
                     rows={4}
                     name="message"
-                    placeholder="What's on your mind?"
+                    placeholder=""
                     value={formData.message}
                     onChange={handleChange}
                     disabled={status === 'sending'}
