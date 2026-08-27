@@ -10,12 +10,30 @@
   --color-bg: #f0f0f0;
   --color-bg-elevated: #e8e8e8;
   --color-bg-card: #ffffff;
+  --color-bg-navbar: rgba(240, 240, 240, 0.85);
   --color-accent: #2563eb;
   --color-accent-glow: rgba(37, 99, 235, 0.08);
   --color-accent-hover: #1d4ed8;
   --color-text: #111111;
   --color-text-muted: #6b7280;
   --color-border: #d4d4d8;
+  --color-glow-1: rgba(37, 99, 235, 0.06);
+  --color-glow-2: rgba(37, 99, 235, 0.04);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0d0e10;
+  --color-bg-elevated: #1a1b1f;
+  --color-bg-card: #1e1f24;
+  --color-bg-navbar: rgba(13, 14, 16, 0.85);
+  --color-accent: #3478ff;
+  --color-accent-glow: rgba(52, 120, 255, 0.15);
+  --color-accent-hover: #599fff;
+  --color-text: #e2e3e5;
+  --color-text-muted: #9fa2a9;
+  --color-border: #2a2b30;
+  --color-glow-1: rgba(52, 120, 255, 0.15);
+  --color-glow-2: rgba(52, 120, 255, 0.08);
 }
 
 * {
@@ -35,6 +53,7 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {
@@ -55,6 +74,7 @@ h6 {
   font-family: 'Inter', 'Syne', sans-serif;
   font-weight: 700;
   color: var(--color-text);
+  transition: color 0.3s ease;
 }
 
 a {
@@ -106,6 +126,7 @@ a:hover {
 .btn-outline-light {
   border-color: var(--color-border) !important;
   color: var(--color-text) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .btn-outline-light:hover {
@@ -150,11 +171,19 @@ a:hover {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .glass-card:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .glass-card {
+  box-shadow: none;
+}
+
+[data-theme="dark"] .glass-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .section-padding {
@@ -165,6 +194,26 @@ a:hover {
   .section-padding {
     padding: 6rem 0;
   }
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-glow);
 }
 
 @layer components {

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FiMenu, FiX } from 'react-icons/fi'
+import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi'
+import { useTheme } from './ThemeContext'
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -12,6 +13,7 @@ const navLinks = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
 
   return (
     <motion.nav
@@ -20,9 +22,10 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="fixed top-0 left-0 right-0 z-50"
       style={{
-        background: 'rgba(240, 240, 240, 0.85)',
+        background: 'var(--color-bg-navbar)',
         backdropFilter: 'blur(16px)',
         borderBottom: '1px solid var(--color-border)',
+        transition: 'background-color 0.3s ease, border-color 0.3s ease',
       }}
     >
       <div className="page-container flex items-center justify-between h-16">
@@ -51,16 +54,34 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+
+          {/* Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? <FiMoon size={16} /> : <FiSun size={16} />}
+          </button>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-[var(--color-text)] bg-transparent border-0"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-        </button>
+        {/* Mobile: Toggle + Menu */}
+        <div className="md:hidden flex items-center gap-3">
+          <button
+            onClick={toggleTheme}
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? <FiMoon size={16} /> : <FiSun size={16} />}
+          </button>
+          <button
+            className="text-[var(--color-text)] bg-transparent border-0"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
