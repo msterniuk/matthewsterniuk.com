@@ -20,7 +20,7 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="fixed top-0 left-0 right-0 z-50"
       style={{
-        background: 'rgba(13, 14, 16, 0.85)',
+        background: 'rgba(240, 240, 240, 0.85)',
         backdropFilter: 'blur(16px)',
         borderBottom: '1px solid var(--color-border)',
       }}

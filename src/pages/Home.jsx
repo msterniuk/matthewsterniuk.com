@@ -27,11 +27,11 @@ export default function Home() {
         {/* Background glow */}
         <div
           className="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full blur-[120px] pointer-events-none"
-          style={{ background: 'var(--color-accent-glow)' }}
+          style={{ background: 'rgba(37, 99, 235, 0.06)' }}
         />
         <div
           className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] rounded-full blur-[100px] pointer-events-none"
-          style={{ background: 'rgba(52, 120, 255, 0.08)' }}
+          style={{ background: 'rgba(37, 99, 235, 0.04)' }}
         />
 
         <div className="page-container relative">

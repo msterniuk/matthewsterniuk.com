@@ -163,7 +163,7 @@ export default function Contact() {
                     disabled={status === 'sending'}
                     className="w-full px-4 py-3 rounded-lg text-sm font-body outline-none transition-colors"
                     style={{
-                      background: 'var(--color-bg)',
+                      background: 'var(--color-bg-card)',
                       border: '1px solid var(--color-border)',
                       color: 'var(--color-text)',
                       opacity: status === 'sending' ? 0.6 : 1,
@@ -188,7 +188,7 @@ export default function Contact() {
                     disabled={status === 'sending'}
                     className="w-full px-4 py-3 rounded-lg text-sm font-body outline-none transition-colors"
                     style={{
-                      background: 'var(--color-bg)',
+                      background: 'var(--color-bg-card)',
                       border: '1px solid var(--color-border)',
                       color: 'var(--color-text)',
                       opacity: status === 'sending' ? 0.6 : 1,
@@ -213,7 +213,7 @@ export default function Contact() {
                     disabled={status === 'sending'}
                     className="w-full px-4 py-3 rounded-lg text-sm font-body outline-none resize-none transition-colors"
                     style={{
-                      background: 'var(--color-bg)',
+                      background: 'var(--color-bg-card)',
                       border: '1px solid var(--color-border)',
                       color: 'var(--color-text)',
                       opacity: status === 'sending' ? 0.6 : 1,
