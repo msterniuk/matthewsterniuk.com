@@ -105,7 +105,7 @@ const reading = [
 const education = [
   {
     school: 'Texas A&M University',
-    degree: 'Bachelor of Science, Computer Science · CS & Engineering Honors',
+    degree: 'B.Sc. Computer Science · CS & Engineering Honors',
     period: 'Jul 2025 — May 2028',
     scholarships,
   },
