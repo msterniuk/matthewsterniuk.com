@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 
 const EMAIL = 'matthew.sterniuk@gmail.com'
 
+// Newest start date first.
 const experience = [
   {
     role: 'Data Engineering AI Intern',
@@ -9,7 +10,16 @@ const experience = [
     location: 'Atlanta, Georgia',
     period: 'Jun 2026 — Aug 2026',
     bullets: [
-      'Evaluation infrastructure behind Google ADK enterprise agents.',
+      'Evaluation infrastructure for Google ADK enterprise agents.',
+    ],
+  },
+  {
+    role: 'Advisor',
+    org: 'MaroonLife',
+    location: 'College Station, Texas',
+    period: 'Sep 2025 — Present',
+    bullets: [
+      'Personalized campus event and occupancy aggregator with 500+ iOS downloads.',
     ],
   },
   {
@@ -27,15 +37,7 @@ const experience = [
     location: 'College Station, Texas',
     period: 'Jul 2025 — Present',
     bullets: [
-      'Cybersecurity behind critical water infrastructure systems.',
-    ],
-  },
-  {
-    role: 'Advisor',
-    org: 'MaroonLife',
-    period: 'Ongoing',
-    bullets: [
-      'Personalized campus event and occupancy aggregator with 500+ iOS downloads.',
+      'Cybersecurity research for critical water infrastructure systems.',
     ],
   },
   {
@@ -61,7 +63,7 @@ const hackathons = [
     title: 'LeetCoach',
     badge: 'HackHarvard 2025',
     description:
-      'Technical interview preparation platform using facial recognition / tone analysis to give soft skills feedback in real time.',
+      'Technical interview preparation platform using facial recognition and tone analysis to give soft skills feedback in real time.',
     href: 'https://leetcoach-six.vercel.app/',
   },
   {
@@ -93,13 +95,9 @@ const amazon = (query) => `https://www.amazon.com/s?k=${encodeURIComponent(query
 
 const reading = [
   { title: 'Influence: The Psychology of Persuasion', author: 'Robert Cialdini', href: amazon('Influence The Psychology of Persuasion Cialdini') },
-  { title: 'How to Win Friends and Influence People', author: 'Dale Carnegie', href: amazon('How to Win Friends and Influence People Dale Carnegie') },
-  { title: 'The Compound Effect', author: 'Darren Hardy', href: amazon('The Compound Effect Darren Hardy') },
   { title: 'Anathem', author: 'Neal Stephenson', href: amazon('Anathem Neal Stephenson') },
   { title: 'Meditations', author: 'Marcus Aurelius', href: amazon('Meditations Marcus Aurelius') },
   { title: 'Never Split the Difference', author: 'Chris Voss', href: amazon('Never Split the Difference Chris Voss') },
-  { title: 'The Personal MBA', author: 'Josh Kaufman', href: amazon('The Personal MBA Josh Kaufman') },
-  { title: 'The 4-Hour Workweek', author: 'Timothy Ferriss', href: amazon('The 4-Hour Workweek Timothy Ferriss') },
   { title: 'The Intelligent Investor', author: 'Benjamin Graham', href: amazon('The Intelligent Investor Benjamin Graham') },
   { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', href: amazon('Thinking, Fast and Slow Daniel Kahneman') },
 ]
@@ -154,7 +152,10 @@ export default function App() {
               <li key={job.role + job.org} className="entry">
                 <p className="entry-label">{job.org}</p>
                 <div>
-                  <h3 className="entry-title">{job.role}</h3>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+                    <h3 className="entry-title">{job.role}</h3>
+                    <p className="muted text-sm sm:whitespace-nowrap">{job.period}</p>
+                  </div>
                   {job.location && <p className="muted text-sm">{job.location}</p>}
                   <ul className="mt-2 space-y-1 leading-relaxed">
                     {job.bullets.map((b) => (

@@ -11,7 +11,7 @@ const sections = [
 ]
 
 const contact = [
-  { href: 'mailto:matthew.sterniuk@gmail.com', label: 'Email' },
+  { href: '#contact', label: 'Email' },
   { href: 'https://github.com/msterniuk', label: 'GitHub', external: true },
   { href: 'https://linkedin.com/in/matthew-sterniuk', label: 'LinkedIn', external: true },
   { href: '/resume.pdf', label: 'Resume', download: true },
