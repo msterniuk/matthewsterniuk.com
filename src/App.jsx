@@ -81,9 +81,18 @@ const scholarships = [
   'Scott A. Woodward Memorial Scholar',
 ]
 
-// TODO: replace placeholders with real titles and links.
+const amazon = (query) => `https://www.amazon.com/s?k=${encodeURIComponent(query).replace(/%20/g, '+')}`
+
 const reading = [
-  { title: 'Book title (placeholder)', author: 'Author', href: null },
+  { title: 'Influence: The Psychology of Persuasion', author: 'Robert Cialdini', href: amazon('Influence The Psychology of Persuasion Cialdini') },
+  { title: 'How to Win Friends and Influence People', author: 'Dale Carnegie', href: amazon('How to Win Friends and Influence People Dale Carnegie') },
+  { title: 'The Compound Effect', author: 'Darren Hardy', href: amazon('The Compound Effect Darren Hardy') },
+  { title: 'Anathem', author: 'Neal Stephenson', href: amazon('Anathem Neal Stephenson') },
+  { title: 'Meditations', author: 'Marcus Aurelius', href: amazon('Meditations Marcus Aurelius') },
+  { title: 'Never Split the Difference', author: 'Chris Voss', href: amazon('Never Split the Difference Chris Voss') },
+  { title: 'The Personal MBA', author: 'Josh Kaufman', href: amazon('The Personal MBA Josh Kaufman') },
+  { title: 'The 4-Hour Workweek', author: 'Timothy Ferriss', href: amazon('The 4-Hour Workweek Timothy Ferriss') },
+  { title: 'The Intelligent Investor', author: 'Benjamin Graham', href: amazon('The Intelligent Investor Benjamin Graham') },
 ]
 
 const education = [
@@ -97,15 +106,13 @@ const education = [
     school: 'University of Edinburgh',
     degree: 'Certificate, Leadership',
     period: 'Jul 2025 — Aug 2025',
-    detail:
-      'Full-ride scholarship to the Brown-Smith UK Honors Study Abroad Programme at the UN Centre for Education for Sustainable Development, focused on the UN Sustainable Development Goals and sustainable leadership. Pitched a campus sustainability venture to an audience of 50+.',
+    detail: 'Full-ride Brown-Smith UK Honors scholarship.',
   },
   {
     school: 'Northside College Preparatory High School',
     degree: 'High School Diploma',
     period: 'Aug 2021 — May 2025',
-    detail:
-      'President of NCP Flexes and the Computer Science Club (404 Not Found). Varsity basketball (3x CPS Conference Champions) and soccer. Mu Alpha Theta and Computer Science Honors Society.',
+    detail: 'President of NCP Flexes and the Computer Science Club.',
   },
 ]
 
@@ -137,10 +144,10 @@ export default function App() {
             {experience.map((job) => (
               <li key={job.role + job.org}>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
-                  <h3 className="font-semibold">
+                  <h3 className="font-semibold sm:whitespace-nowrap">
                     {job.role}, <span className="font-normal">{job.org}</span>
                   </h3>
-                  {job.period && <p className="muted text-sm sm:text-right">{job.period}</p>}
+                  {job.period && <p className="muted text-sm whitespace-nowrap sm:text-right">{job.period}</p>}
                 </div>
                 {job.location && <p className="muted text-sm">{job.location}</p>}
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed">
@@ -211,7 +218,7 @@ export default function App() {
           <h2 id="contact-title" className="section-title">Contact</h2>
           <p>Email is the best way to reach me.</p>
           <p className="mt-2">
-            <a href={`mailto:${EMAIL}`} className="text-lg font-medium">
+            <a href={`mailto:${EMAIL}`} className="text-base font-medium">
               {EMAIL}
             </a>
           </p>
