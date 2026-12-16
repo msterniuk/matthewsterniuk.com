@@ -31,20 +31,20 @@ const experience = [
     ],
   },
   {
+    role: 'Advisor',
+    org: 'MaroonLife',
+    period: 'Ongoing',
+    bullets: [
+      'Personalized campus event and occupancy aggregator with 500+ iOS downloads.',
+    ],
+  },
+  {
     role: 'Co-Founder & Technical Lead',
     org: '404 Group Not Found',
     location: 'Chicago, Illinois',
     period: 'Aug 2023 — Jun 2025',
     bullets: [
       'Custom scheduling platform for 1000+ high school students.',
-    ],
-  },
-  {
-    role: 'Advisor',
-    org: 'MaroonLife',
-    period: 'Ongoing',
-    bullets: [
-      'Personalized campus event and occupancy aggregator with 500+ iOS downloads.',
     ],
   },
 ]
@@ -66,7 +66,7 @@ const hackathons = [
   },
   {
     title: 'door2destination',
-    badge: '24-hour build',
+    badge: 'TAMUHack',
     description:
       'Cross-platform mobile travel app: automatic baggage scanning, Uber rideshares, hotel bundling, voice commands, and airport navigation.',
     href: 'https://devpost.com/software/door2destination',
@@ -115,7 +115,7 @@ const education = [
     school: 'University of Edinburgh',
     degree: 'Certificate, Leadership',
     period: 'Jul 2025 — Aug 2025',
-    detail: 'Full-ride, Brown-Smith sponsored leadership abroad experience.',
+    detail: 'Brown Foundation sponsored leadership abroad experience.',
   },
   {
     school: 'Northside College Preparatory High School',
@@ -156,7 +156,6 @@ export default function App() {
                   <h3 className="font-semibold sm:whitespace-nowrap">
                     {job.role}, <span className="font-normal">{job.org}</span>
                   </h3>
-                  {job.period && <p className="muted text-sm whitespace-nowrap sm:text-right">{job.period}</p>}
                 </div>
                 {job.location && <p className="muted text-sm">{job.location}</p>}
                 <ul className="mt-3 space-y-2 text-[15px] leading-relaxed">
@@ -197,7 +196,6 @@ export default function App() {
                 {e.detail && <p className="muted mt-2 text-sm leading-relaxed">{e.detail}</p>}
                 {e.scholarships && (
                   <p className="muted mt-2 text-sm leading-relaxed">
-                    Scholarships:{' '}
                     {e.scholarships.map((s, i) => (
                       <span key={s.name}>
                         {i > 0 && ' · '}
@@ -238,7 +236,7 @@ export default function App() {
 
         <section id="contact" aria-labelledby="contact-title" className="mt-20">
           <h2 id="contact-title" className="section-title">Contact</h2>
-          <p>Always happy to meet people doing interesting work. Email is the best way to reach me.</p>
+          <p>Always happy to meet people doing interesting work.</p>
           <p className="mt-2">
             <a href={`mailto:${EMAIL}`} className="text-base font-medium">
               {EMAIL}

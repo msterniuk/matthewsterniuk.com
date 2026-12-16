@@ -16,7 +16,7 @@ npm run preview # serve the built dist/ locally
 ```
 ├── public/
 │   ├── resume.pdf        # served at /resume.pdf
-│   └── vite.svg          # favicon
+│   └── favicon.svg       # tab icon (MS wordmark)
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.jsx        # section links + light/dark toggle
