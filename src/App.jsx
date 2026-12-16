@@ -192,8 +192,10 @@ export default function App() {
               <li key={e.school} className="entry">
                 <h3 className="entry-label">{e.school}</h3>
                 <div>
-                  <p>{e.degree}</p>
-                  <p className="muted text-sm">{e.period}</p>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <p>{e.degree}</p>
+                    <p className="entry-date">{e.period}</p>
+                  </div>
                   {e.detail && <p className="muted mt-2 text-sm leading-relaxed">{e.detail}</p>}
                   {e.scholarships && (
                   <p className="mt-2 text-sm leading-relaxed">
