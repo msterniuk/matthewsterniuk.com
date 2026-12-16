@@ -2,218 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =============================================
-   GLOBAL STYLES — Clean Light Portfolio Theme
-   ============================================= */
-
+/* Light and dark palettes. ThemeContext sets data-theme on <html>. */
 :root {
-  --color-bg: #f0f0f0;
-  --color-bg-elevated: #e8e8e8;
-  --color-bg-card: #ffffff;
-  --color-bg-navbar: rgba(240, 240, 240, 0.85);
-  --color-accent: #2563eb;
-  --color-accent-glow: rgba(37, 99, 235, 0.08);
-  --color-accent-hover: #1d4ed8;
-  --color-text: #111111;
-  --color-text-muted: #6b7280;
+  --color-bg: #fafaf9;
+  --color-text: #18181b;
+  --color-muted: #5b5b63;
   --color-border: #d4d4d8;
-  --color-glow-1: rgba(37, 99, 235, 0.06);
-  --color-glow-2: rgba(37, 99, 235, 0.04);
 }
 
 [data-theme="dark"] {
-  --color-bg: #0d0e10;
-  --color-bg-elevated: #1a1b1f;
-  --color-bg-card: #1e1f24;
-  --color-bg-navbar: rgba(13, 14, 16, 0.85);
-  --color-accent: #3478ff;
-  --color-accent-glow: rgba(52, 120, 255, 0.15);
-  --color-accent-hover: #599fff;
-  --color-text: #e2e3e5;
-  --color-text-muted: #9fa2a9;
-  --color-border: #2a2b30;
-  --color-glow-1: rgba(52, 120, 255, 0.15);
-  --color-glow-2: rgba(52, 120, 255, 0.08);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
+  --color-bg: #0f0f10;
+  --color-text: #ececee;
+  --color-muted: #9a9aa3;
+  --color-border: #2a2a2e;
 }
 
 body {
-  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   background-color: var(--color-bg);
   color: var(--color-text);
-  min-height: 100vh;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-#root {
-  position: relative;
-  z-index: 1;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-/* =============================================
-   TYPOGRAPHY
-   ============================================= */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: 'Inter', 'Syne', sans-serif;
-  font-weight: 700;
-  color: var(--color-text);
-  transition: color 0.3s ease;
+/* Single reading column, used by the header and <main>. */
+.column {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
+.muted {
+  color: var(--color-muted);
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Links are underlined in the text color; the underline lightens until hover. */
 a {
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  text-decoration-color: var(--color-text);
 }
 
-/* =============================================
-   SCROLLBAR
-   ============================================= */
-
-::-webkit-scrollbar {
-  width: 6px;
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
-}
-
-/* =============================================
-   BOOTSTRAP OVERRIDES
-   ============================================= */
-
-.btn-primary {
-  background-color: var(--color-accent) !important;
-  border-color: var(--color-accent) !important;
-  color: #ffffff !important;
-}
-
-.btn-primary:hover {
-  background-color: var(--color-accent-hover) !important;
-  border-color: var(--color-accent-hover) !important;
-}
-
-.btn-outline-light {
-  border-color: var(--color-border) !important;
-  color: var(--color-text) !important;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-outline-light:hover {
-  background-color: var(--color-accent-glow);
-  border-color: var(--color-accent);
-  color: var(--color-accent) !important;
-}
-
-/* =============================================
-   UTILITY CLASSES
-   ============================================= */
-
-.accent-text {
-  color: var(--color-accent);
-}
-
-.accent-underline {
-  position: relative;
-  display: inline-block;
-}
-
-.accent-underline::after {
-  content: '';
+.skip-link {
   position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
+  left: 1rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  text-decoration: none;
 }
 
-.accent-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.skip-link:focus {
+  top: 1rem;
 }
 
-.glass-card {
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.glass-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
-}
-
-[data-theme="dark"] .glass-card {
-  box-shadow: none;
-}
-
-[data-theme="dark"] .glass-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Section padding moved to @layer components below */
-
-/* Theme toggle button */
 .theme-toggle {
-  background: none;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 6px;
-  cursor: pointer;
-  color: var(--color-text-muted);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .theme-toggle:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-  background-color: var(--color-accent-glow);
-}
-
-@layer components {
-  .page-container {
-    @apply max-w-6xl mx-auto px-5 md:px-6;
-  }
-
-  .section-padding {
-    @apply py-12 md:py-24;
-  }
+  color: var(--color-text);
+  border-color: var(--color-text);
 }
