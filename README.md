@@ -1,77 +1,44 @@
 # Matthew Sterniuk — Portfolio
 
-A personal portfolio website built with **Vite + React**, styled with **Tailwind CSS + Bootstrap**, and animated with **Framer Motion**.
-
-## Tech Stack
-
-- **React 18** (via Vite)
-- **React Router v6** — multi-page routing
-- **Tailwind CSS v3** — utility-first styling
-- **Bootstrap 5** — buttons, layout helpers
-- **Framer Motion** — page transitions & scroll animations
-- **React Icons** — icon library (Feather icons)
+A single-page portfolio built with **Vite + React** and **Tailwind CSS**.
 
 ## Getting Started
 
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Start dev server
-npm run dev
-
-# 3. Build for production
-npm run build
-
-# 4. Preview production build
-npm run preview
+npm install     # install dependencies
+npm run dev     # start the dev server
+npm run build   # production build to dist/
+npm run preview # serve the built dist/ locally
 ```
 
 ## Project Structure
 
 ```
 ├── public/
-│   ├── vite.svg          # Favicon
-│   └── resume.pdf        # ← Drop your resume here
+│   ├── resume.pdf        # served at /resume.pdf
+│   └── vite.svg          # favicon
 ├── src/
 │   ├── components/
-│   │   ├── Footer.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── PageTransition.jsx
-│   │   └── SectionHeading.jsx
-│   ├── pages/
-│   │   ├── Home.jsx        # Hero landing page
-│   │   ├── About.jsx       # Bio + skills
-│   │   ├── Experience.jsx  # Work experience + projects
-│   │   └── Contact.jsx     # Contact form + resume download
-│   ├── App.jsx             # Routes & layout
-│   ├── index.css           # Global styles + Tailwind
-│   └── main.jsx            # Entry point
+│   │   ├── Navbar.jsx        # section links + light/dark toggle
+│   │   └── ThemeContext.jsx  # theme state, persisted in localStorage
+│   ├── App.jsx           # the whole page: content lives here
+│   ├── index.css         # color variables + base styles
+│   └── main.jsx          # entry point
 ├── index.html
-├── tailwind.config.js
-├── postcss.config.js
-├── vite.config.js
-└── package.json
+└── tailwind.config.js
 ```
 
-## Customization Checklist
+## Customizing
 
-- [ ] Update **social links** in `Footer.jsx`, `Home.jsx`, and `Contact.jsx`
-- [ ] Replace placeholder **bio text** in `About.jsx`
-- [ ] Add real **experience entries** in `Experience.jsx`
-- [ ] Add real **projects** in `Experience.jsx`
-- [ ] Drop your **resume.pdf** in the `/public` folder
-- [ ] Update **email** across all components
-- [ ] Swap favicon SVG in `/public/vite.svg`
+All content is in `src/App.jsx`:
 
-## Deployment (Vercel)
+- Bio text: the `bio` section
+- Experience and hackathons: the `experience` and `hackathons` arrays
+- Scholarships: the `scholarships` array
+- Reading list: the `reading` array
+- Email address: the `EMAIL` constant
+- Resume: replace `public/resume.pdf`
 
-1. Push to a GitHub repo
-2. Connect the repo on [vercel.com](https://vercel.com)
-3. Framework preset: **Vite**
-4. Done — Vercel auto-detects and deploys
+## Deployment
 
-## Notes
-
-- The contact form is **frontend-only** — wire it up to [Formspree](https://formspree.io/), [EmailJS](https://www.emailjs.com/), or a serverless function.
-- Tailwind and Bootstrap coexist peacefully here. Tailwind handles layout/spacing/custom styles; Bootstrap is used for button components and some utilities.
+The site is static. Deploy it with any static host, such as Vercel using the Vite preset. Note that `dist/` is committed to the repo, so rebuild it with `npm run build` before committing content changes.
