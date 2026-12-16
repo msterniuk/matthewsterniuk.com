@@ -19,7 +19,7 @@ const experience = [
     location: 'College Station, Texas',
     period: 'Sep 2025 — Present',
     bullets: [
-      'Personalized campus event and occupancy aggregator with 500+ iOS downloads.',
+      'Personalized campus event aggregator with 500+ iOS downloads.',
     ],
   },
   {
@@ -152,9 +152,9 @@ export default function App() {
               <li key={job.role + job.org} className="entry">
                 <p className="entry-label">{job.org}</p>
                 <div>
-                  <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+                  <div className="flex items-baseline justify-between gap-4">
                     <h3 className="entry-title">{job.role}</h3>
-                    <p className="muted text-sm sm:whitespace-nowrap">{job.period}</p>
+                    <p className="entry-date">{job.period}</p>
                   </div>
                   {job.location && <p className="muted text-sm">{job.location}</p>}
                   <ul className="mt-2 space-y-1 leading-relaxed">

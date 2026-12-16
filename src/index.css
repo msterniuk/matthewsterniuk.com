@@ -94,6 +94,16 @@ body {
   margin: 0;
 }
 
+/* Right-aligned term on the same row as the role title: smaller and fainter. */
+.entry-date {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  opacity: 0.8;
+  margin: 0;
+}
+
 /* Small caps-style label for a subgroup inside a section. */
 .subsection-label {
   font-size: 0.8125rem;
