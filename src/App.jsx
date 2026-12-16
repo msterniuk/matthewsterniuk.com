@@ -9,9 +9,7 @@ const experience = [
     location: 'Atlanta, Georgia',
     period: 'Jun 2026 — Aug 2026',
     bullets: [
-      'Built NL agent for developers to query metadata for 186M+ BQ records, cutting SQL formulation time 80%+.',
-      'Engineered eval suite gating agent deployments in CI/CD, replacing prompt-based QA to catch regressions.',
-      'Shipped self-serve stay-data agent for 75+ users, eliminating ~20 weekly SQL requests and day-long turnarounds.',
+      'Evaluation infrastructure behind Google ADK enterprise agents.',
     ],
   },
   {
@@ -20,8 +18,7 @@ const experience = [
     location: 'College Station, Texas',
     period: 'Aug 2025 — Present',
     bullets: [
-      'Led team of 15 building self-healing distributed mesh networks sustaining swarm connectivity up to 50 nodes.',
-      'Built ROS2/Gazebo simulation pipeline across 3 sub-teams, cutting physical testing time by 91%.',
+      'Simulation, mesh networks, and path planning for swarm robotics.',
     ],
   },
   {
@@ -30,8 +27,7 @@ const experience = [
     location: 'College Station, Texas',
     period: 'Jul 2025 — Present',
     bullets: [
-      'Authored Systematization of Knowledge paper under ACSAC 2026 final review analyzing 156 papers across attack taxonomies, data modalities, and evaluation methodologies for critical infrastructure security.',
-      'Presented poster on infrastructure spoofing detection methods to 200+ researchers at GCRI Summit 2025.',
+      'Cybersecurity behind critical water infrastructure systems.',
     ],
   },
   {
@@ -40,9 +36,14 @@ const experience = [
     location: 'Chicago, Illinois',
     period: 'Aug 2023 — Jun 2025',
     bullets: [
-      'Cut admin workload 70%+ by automating manual Google Sheets / Forms workflow with scheduling software.',
-      'Led a team of 3 building a school-wide scheduling platform with performant Rust concurrency handling traffic spikes at release-time, serving 100+ staff and coordinating tutoring / intervention sessions for 1050+ students.',
-      'Grew the platform to 1,000+ users, from freshmen to senior administration.',
+      'Custom scheduling platform for 1000+ high school students.',
+    ],
+  },
+  {
+    role: 'Advisor',
+    org: 'MaroonLife',
+    bullets: [
+      'Personalized campus event and occupancy aggregator with 500+ iOS downloads.',
     ],
   },
 ]
@@ -50,16 +51,16 @@ const experience = [
 const hackathons = [
   {
     title: 'The Aggie Map™',
-    badge: 'HowdyHack 2025 — Best Aggie Hack',
+    badge: 'HowdyHack Winner',
     description:
-      'Full-stack app for 81,000+ students to find study spots, dining hall lines, and local events. Integrated AI chatbot, campus foot-traffic maps, and event analytics. Led architecture for a team of 4.',
+      "Texas A&M's end to end solution for real time location capacity data.",
     href: 'https://devpost.com/software/currentlyuntitled',
   },
   {
     title: 'LeetCoach',
     badge: 'HackHarvard 2025',
     description:
-      'Platform using machine learning with facial recognition and body language analysis to prepare users for technical interviews. Presented to 500+ judges and attendees.',
+      'Technical interview preparation platform using facial recognition / tone analysis to give soft skills feedback in real time.',
     href: 'https://leetcoach-six.vercel.app/',
   },
   {
@@ -85,6 +86,29 @@ const reading = [
   { title: 'Book title (placeholder)', author: 'Author', href: null },
 ]
 
+const education = [
+  {
+    school: 'Texas A&M University',
+    degree: 'Bachelor of Science, Computer Science · CS & Engineering Honors',
+    period: 'Jul 2025 — May 2028',
+    detail: `Scholarships: ${scholarships.join(' · ')}`,
+  },
+  {
+    school: 'University of Edinburgh',
+    degree: 'Certificate, Leadership',
+    period: 'Jul 2025 — Aug 2025',
+    detail:
+      'Full-ride scholarship to the Brown-Smith UK Honors Study Abroad Programme at the UN Centre for Education for Sustainable Development, focused on the UN Sustainable Development Goals and sustainable leadership. Pitched a campus sustainability venture to an audience of 50+.',
+  },
+  {
+    school: 'Northside College Preparatory High School',
+    degree: 'High School Diploma',
+    period: 'Aug 2021 — May 2025',
+    detail:
+      'President of NCP Flexes and the Computer Science Club (404 Not Found). Varsity basketball (3x CPS Conference Champions) and soccer. Mu Alpha Theta and Computer Science Honors Society.',
+  },
+]
+
 export default function App() {
   return (
     <>
@@ -94,24 +118,14 @@ export default function App() {
       <Navbar />
 
       <main id="main" className="column pb-24">
-        <section id="bio" aria-labelledby="bio-title" className="pt-12 md:pt-20">
-          <h1 id="bio-title" className="text-4xl md:text-5xl font-bold tracking-tight">
-            Matthew Sterniuk
-          </h1>
-          <p className="muted mt-3 text-base md:text-lg">
-            Software engineer · CS at Texas A&amp;M · AI intern at IHG Hotels &amp; Resorts
-          </p>
-          <div className="mt-6 space-y-4 text-[17px] leading-relaxed">
+        <section id="bio" aria-labelledby="bio-title" className="pt-10">
+          <h2 id="bio-title" className="section-title">Bio</h2>
+          <div className="space-y-4 text-[17px] leading-relaxed">
             <p>
-              I'm a Computer Science student at Texas A&amp;M, currently building an AI data agent as a
-              Data Engineering AI Intern at IHG Hotels &amp; Resorts. I co-founded 404 Group Not Found,
-              which built scheduling software for a high school, and I lead the software team on
-              Texas A&amp;M's robotics team.
+              I'm a software engineer interested in evaluation and AI systems that connect to physical hardware, such as robotics and critical infrastructure. This past summer I built the evaluation infrastructure behind IHG's enterprise agents, and I'm now working on swarm robotics at Texas A&amp;M while finishing my Computer Science degree.
             </p>
             <p>
-              I work on AI systems that connect to physical hardware, from robotics to critical
-              infrastructure security. I'm always glad to talk about research collaboration,
-              open-source work, or new opportunities.
+              Outside of work, I enjoy basketball, jiu jitsu, weightlifting / bodybuilding, and rather pointless fitness challenges (IM Galveston 70.3, for instance). You can find some of my favorite reading below.
             </p>
           </div>
         </section>
@@ -126,9 +140,9 @@ export default function App() {
                   <h3 className="font-semibold">
                     {job.role}, <span className="font-normal">{job.org}</span>
                   </h3>
-                  <p className="muted text-sm sm:text-right">{job.period}</p>
+                  {job.period && <p className="muted text-sm sm:text-right">{job.period}</p>}
                 </div>
-                <p className="muted text-sm">{job.location}</p>
+                {job.location && <p className="muted text-sm">{job.location}</p>}
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed">
                   {job.bullets.map((b) => (
                     <li key={b}>{b}</li>
@@ -156,14 +170,18 @@ export default function App() {
 
         <section id="education" aria-labelledby="education-title" className="mt-20">
           <h2 id="education-title" className="section-title">Education</h2>
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
-            <h3 className="font-semibold">Texas A&amp;M University</h3>
-            <p className="muted text-sm sm:text-right">Jul 2025 — May 2028</p>
-          </div>
-          <p className="text-[15px]">Bachelor of Science, Computer Science · CS &amp; Engineering Honors</p>
-          <p className="muted mt-4 text-sm leading-relaxed">
-            Scholarships: {scholarships.join(' · ')}
-          </p>
+          <ol className="space-y-8">
+            {education.map((e) => (
+              <li key={e.school}>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+                  <h3 className="font-semibold">{e.school}</h3>
+                  <p className="muted text-sm sm:text-right">{e.period}</p>
+                </div>
+                <p className="text-[15px]">{e.degree}</p>
+                <p className="muted mt-2 text-sm leading-relaxed">{e.detail}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="reading" aria-labelledby="reading-title" className="mt-20">
