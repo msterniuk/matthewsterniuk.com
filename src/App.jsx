@@ -42,6 +42,7 @@ const experience = [
   {
     role: 'Advisor',
     org: 'MaroonLife',
+    period: 'Ongoing',
     bullets: [
       'Personalized campus event and occupancy aggregator with 500+ iOS downloads.',
     ],
@@ -72,13 +73,20 @@ const hackathons = [
   },
 ]
 
-// TODO: scholarship links need sign-off before they are added as href values.
+// Delbert Whittaker and Scott A. Woodward Memorial scholarships dropped: no official page found.
 const scholarships = [
-  'Brown Foundation Scholar ($240,000+ full ride)',
-  'National Merit Scholar',
-  'Presidents Endowed Scholar',
-  'Delbert Whittaker Scholar',
-  'Scott A. Woodward Memorial Scholar',
+  {
+    name: 'Brown Foundation Scholar',
+    href: 'https://aggie.tamu.edu/financial-aid/types-of-aid/scholarships/undergraduate-scholarships/brown-foundation-scholarships',
+  },
+  {
+    name: 'National Merit Scholar',
+    href: 'https://aggie.tamu.edu/financial-aid/types-of-aid/scholarships/undergraduate-scholarships/national-scholars',
+  },
+  {
+    name: "President's Endowed Scholar",
+    href: 'https://aggieonestop.tamu.edu/financial-aid/types-of-aid/scholarships/undergraduate-scholarships/academic-scholarships',
+  },
 ]
 
 const amazon = (query) => `https://www.amazon.com/s?k=${encodeURIComponent(query).replace(/%20/g, '+')}`
@@ -93,6 +101,7 @@ const reading = [
   { title: 'The Personal MBA', author: 'Josh Kaufman', href: amazon('The Personal MBA Josh Kaufman') },
   { title: 'The 4-Hour Workweek', author: 'Timothy Ferriss', href: amazon('The 4-Hour Workweek Timothy Ferriss') },
   { title: 'The Intelligent Investor', author: 'Benjamin Graham', href: amazon('The Intelligent Investor Benjamin Graham') },
+  { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', href: amazon('Thinking, Fast and Slow Daniel Kahneman') },
 ]
 
 const education = [
@@ -100,13 +109,13 @@ const education = [
     school: 'Texas A&M University',
     degree: 'Bachelor of Science, Computer Science · CS & Engineering Honors',
     period: 'Jul 2025 — May 2028',
-    detail: `Scholarships: ${scholarships.join(' · ')}`,
+    scholarships,
   },
   {
     school: 'University of Edinburgh',
     degree: 'Certificate, Leadership',
     period: 'Jul 2025 — Aug 2025',
-    detail: 'Full-ride Brown-Smith UK Honors scholarship.',
+    detail: 'Full-ride, Brown-Smith sponsored leadership abroad experience.',
   },
   {
     school: 'Northside College Preparatory High School',
@@ -150,7 +159,7 @@ export default function App() {
                   {job.period && <p className="muted text-sm whitespace-nowrap sm:text-right">{job.period}</p>}
                 </div>
                 {job.location && <p className="muted text-sm">{job.location}</p>}
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed">
+                <ul className="mt-3 space-y-2 text-[15px] leading-relaxed">
                   {job.bullets.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
@@ -185,7 +194,20 @@ export default function App() {
                   <p className="muted text-sm sm:text-right">{e.period}</p>
                 </div>
                 <p className="text-[15px]">{e.degree}</p>
-                <p className="muted mt-2 text-sm leading-relaxed">{e.detail}</p>
+                {e.detail && <p className="muted mt-2 text-sm leading-relaxed">{e.detail}</p>}
+                {e.scholarships && (
+                  <p className="muted mt-2 text-sm leading-relaxed">
+                    Scholarships:{' '}
+                    {e.scholarships.map((s, i) => (
+                      <span key={s.name}>
+                        {i > 0 && ' · '}
+                        <a href={s.href} target="_blank" rel="noopener noreferrer">
+                          {s.name}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                )}
               </li>
             ))}
           </ol>
@@ -216,7 +238,7 @@ export default function App() {
 
         <section id="contact" aria-labelledby="contact-title" className="mt-20">
           <h2 id="contact-title" className="section-title">Contact</h2>
-          <p>Email is the best way to reach me.</p>
+          <p>Always happy to meet people doing interesting work. Email is the best way to reach me.</p>
           <p className="mt-2">
             <a href={`mailto:${EMAIL}`} className="text-base font-medium">
               {EMAIL}
