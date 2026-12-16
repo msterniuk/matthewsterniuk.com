@@ -77,7 +77,7 @@ const hackathons = [
 const scholarships = [
   {
     name: 'Brown Foundation Scholar',
-    href: 'https://aggie.tamu.edu/financial-aid/types-of-aid/scholarships/undergraduate-scholarships/brown-foundation-scholarships',
+    href: 'https://brownfound.org/',
   },
   {
     name: 'National Merit Scholar',
@@ -85,7 +85,7 @@ const scholarships = [
   },
   {
     name: "President's Endowed Scholar",
-    href: 'https://aggieonestop.tamu.edu/financial-aid/types-of-aid/scholarships/undergraduate-scholarships/academic-scholarships',
+    href: 'https://www.txamfoundation.com/news/it-truly-changed-my-life-witness-the-power-of-the-presidents-endowed-scholarship-program.aspx',
   },
 ]
 
@@ -149,35 +149,36 @@ export default function App() {
         <section id="experience" aria-labelledby="experience-title" className="mt-20">
           <h2 id="experience-title" className="section-title">Experience</h2>
 
-          <ol className="space-y-10">
+          <ol className="space-y-8">
             {experience.map((job) => (
-              <li key={job.role + job.org}>
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
-                  <h3 className="font-semibold sm:whitespace-nowrap">
-                    {job.role}, <span className="font-normal">{job.org}</span>
-                  </h3>
+              <li key={job.role + job.org} className="entry">
+                <p className="entry-label">{job.org}</p>
+                <div>
+                  <h3 className="entry-title">{job.role}</h3>
+                  {job.location && <p className="muted text-sm">{job.location}</p>}
+                  <ul className="mt-2 space-y-1 leading-relaxed">
+                    {job.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
                 </div>
-                {job.location && <p className="muted text-sm">{job.location}</p>}
-                <ul className="mt-3 space-y-2 text-[15px] leading-relaxed">
-                  {job.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
               </li>
             ))}
           </ol>
 
-          <h3 className="font-semibold mt-12 mb-4">Hackathons</h3>
+          <h3 className="subsection-label">Hackathons</h3>
           <ul className="space-y-6">
             {hackathons.map((h) => (
-              <li key={h.title}>
-                <p className="font-semibold">
+              <li key={h.title} className="entry">
+                <h3 className="entry-label">
                   <a href={h.href} target="_blank" rel="noopener noreferrer">
                     {h.title}
                   </a>
-                  <span className="muted font-normal text-sm"> · {h.badge}</span>
-                </p>
-                <p className="mt-1 text-[15px] leading-relaxed">{h.description}</p>
+                </h3>
+                <div>
+                  <p className="muted text-sm">{h.badge}</p>
+                  <p className="mt-1 leading-relaxed">{h.description}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -187,15 +188,14 @@ export default function App() {
           <h2 id="education-title" className="section-title">Education</h2>
           <ol className="space-y-8">
             {education.map((e) => (
-              <li key={e.school}>
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
-                  <h3 className="font-semibold">{e.school}</h3>
-                  <p className="muted text-sm sm:text-right">{e.period}</p>
-                </div>
-                <p className="text-[15px]">{e.degree}</p>
-                {e.detail && <p className="muted mt-2 text-sm leading-relaxed">{e.detail}</p>}
-                {e.scholarships && (
-                  <p className="muted mt-2 text-sm leading-relaxed">
+              <li key={e.school} className="entry">
+                <h3 className="entry-label">{e.school}</h3>
+                <div>
+                  <p>{e.degree}</p>
+                  <p className="muted text-sm">{e.period}</p>
+                  {e.detail && <p className="muted mt-2 text-sm leading-relaxed">{e.detail}</p>}
+                  {e.scholarships && (
+                  <p className="mt-2 text-sm leading-relaxed">
                     {e.scholarships.map((s, i) => (
                       <span key={s.name}>
                         {i > 0 && ' · '}
@@ -205,7 +205,8 @@ export default function App() {
                       </span>
                     ))}
                   </p>
-                )}
+                  )}
+                </div>
               </li>
             ))}
           </ol>
@@ -213,7 +214,7 @@ export default function App() {
 
         <section id="reading" aria-labelledby="reading-title" className="mt-20">
           <h2 id="reading-title" className="section-title">Reading</h2>
-          <ul className="space-y-2 text-[15px]">
+          <ul className="space-y-2">
             {reading.map((book) => (
               <li key={book.title}>
                 {book.href ? (
@@ -242,7 +243,7 @@ export default function App() {
               {EMAIL}
             </a>
           </p>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             <li>
               <a href="https://github.com/msterniuk" target="_blank" rel="noopener noreferrer">
                 GitHub
@@ -255,7 +256,7 @@ export default function App() {
             </li>
             <li>
               <a href="/resume.pdf" download>
-                Resume (PDF)
+                Resume
               </a>
             </li>
           </ul>
