@@ -186,15 +186,7 @@ a:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.section-padding {
-  padding: 3rem 0;
-}
-
-@media (min-width: 768px) {
-  .section-padding {
-    padding: 6rem 0;
-  }
-}
+/* Section padding moved to @layer components below */
 
 /* Theme toggle button */
 .theme-toggle {
@@ -219,5 +211,9 @@ a:hover {
 @layer components {
   .page-container {
     @apply max-w-6xl mx-auto px-5 md:px-6;
+  }
+
+  .section-padding {
+    @apply py-12 md:py-24;
   }
 }
