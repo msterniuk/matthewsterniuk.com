@@ -171,11 +171,11 @@ export default function App() {
           <ul className="space-y-6">
             {hackathons.map((h) => (
               <li key={h.title} className="entry">
-                <h3 className="entry-label">
+                <h4 className="entry-label">
                   <a href={h.href} target="_blank" rel="noopener noreferrer">
                     {h.title}
                   </a>
-                </h3>
+                </h4>
                 <div>
                   <p className="muted text-sm">{h.badge}</p>
                   <p className="mt-1 leading-relaxed">{h.description}</p>
