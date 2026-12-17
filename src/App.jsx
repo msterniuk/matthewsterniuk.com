@@ -10,7 +10,7 @@ const experience = [
     location: 'Atlanta, Georgia',
     period: 'Jun 2026 — Aug 2026',
     bullets: [
-      'Evaluation infrastructure for Google ADK enterprise agents.',
+      'Evaluation infrastructure gating Google ADK agent deployments in CI/CD.',
     ],
   },
   {
@@ -28,7 +28,7 @@ const experience = [
     location: 'College Station, Texas',
     period: 'Aug 2025 — Present',
     bullets: [
-      'Simulation, mesh networks, and path planning for swarm robotics.',
+      'Self-healing mesh networking and ROS2/Gazebo simulation pipelines for swarm robotics.',
     ],
   },
   {
